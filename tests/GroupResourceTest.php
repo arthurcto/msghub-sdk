@@ -64,4 +64,37 @@ class GroupResourceTest extends TestCase
             $this->assertSame('No active WhatsApp connection found.', $e->getMessage());
         }
     }
+
+    public function test_set_webhook_envia_url_segredo_e_grupos(): void
+    {
+        $dados = ['url' => 'https://app.test/hook', 'jids' => ['120363000000000001@g.us'], 'secret_set' => true];
+
+        $result = $this->client(new Response(200, [], json_encode(['data' => $dados])))
+            ->groups()->setWebhook('https://app.test/hook', 'segredo-com-16-chars', ['120363000000000001@g.us']);
+
+        $this->assertSame($dados, $result);
+
+        $request = $this->history[0]['request'];
+        $this->assertSame('PUT', $request->getMethod());
+        $this->assertSame('https://msghub.test/api/v1/groups/webhook', (string) $request->getUri());
+        $this->assertSame(
+            ['url' => 'https://app.test/hook', 'secret' => 'segredo-com-16-chars', 'jids' => ['120363000000000001@g.us']],
+            json_decode((string) $request->getBody(), true),
+        );
+    }
+
+    public function test_webhook_e_delete_webhook(): void
+    {
+        $client = $this->client(
+            new Response(200, [], json_encode(['data' => ['url' => null, 'jids' => [], 'secret_set' => false]])),
+            new Response(200, [], json_encode(['data' => ['url' => null, 'jids' => [], 'secret_set' => false]])),
+        );
+
+        $this->assertFalse($client->groups()->webhook()['secret_set']);
+        $client->groups()->deleteWebhook();
+
+        $this->assertSame('GET', $this->history[0]['request']->getMethod());
+        $this->assertSame('DELETE', $this->history[1]['request']->getMethod());
+        $this->assertSame('https://msghub.test/api/v1/groups/webhook', (string) $this->history[1]['request']->getUri());
+    }
 }
