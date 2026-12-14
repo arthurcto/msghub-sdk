@@ -7,6 +7,9 @@
         "php": "^8.1",
         "guzzlehttp/guzzle": "^7.0"
     },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.0"
+    },
     "suggest": {
         "illuminate/support": "Necessário para a integração com Laravel (Service Provider e Facade)"
     },
@@ -14,6 +17,14 @@
         "psr-4": {
             "MsgHub\\": "src/"
         }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MsgHub\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
     },
     "extra": {
         "laravel": {

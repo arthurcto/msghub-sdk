@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Facade;
 use MsgHub\MsgHubClient;
 use MsgHub\Resources\ConnectionResource;
 use MsgHub\Resources\ContactResource;
+use MsgHub\Resources\GroupResource;
 use MsgHub\Resources\MediaResource;
 use MsgHub\Resources\MessageResource;
 use MsgHub\Resources\TemplateResource;
@@ -21,6 +22,7 @@ use MsgHub\Resources\TemplateResource;
  * @method static MediaResource      media()
  * @method static ContactResource    contacts()
  * @method static TemplateResource   templates()
+ * @method static GroupResource      groups()
  */
 class MsgHub extends Facade
 {

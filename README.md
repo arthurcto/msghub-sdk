@@ -288,6 +288,26 @@ MsgHub::templates()->delete($id);
 
 ---
 
+## Grupos
+
+```php
+// Grupos de que o número do workspace participa, em ordem de nome
+$grupos = MsgHub::groups()->all();
+// [
+//   ['jid' => '120363012345678901@g.us', 'name' => 'Ofertas Bauru', 'participants' => 212,
+//    'announce' => true, 'is_community' => false],
+//   ...
+// ]
+
+// O jid é o destino do envio
+MsgHub::send($grupos[0]['jid'], 'Oferta do dia!');
+```
+
+`announce = true`: só admins mandam mensagem (o número precisa ser admin para publicar).
+`is_community = true`: grupo "pai" de uma comunidade, que não recebe mensagens.
+
+---
+
 ## Histórico de mensagens
 
 ```php
@@ -337,6 +357,7 @@ try {
 | `templates()->update($id, $name, $body)` | Atualiza template |
 | `templates()->delete($id)` | Remove template |
 | `messages()->all($page)` | Histórico de mensagens |
+| `groups()->all()` | Lista os grupos do número (`jid`, `name`, `participants`, `announce`, `is_community`) |
 
 ---
 

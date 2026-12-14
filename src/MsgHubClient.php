@@ -5,6 +5,7 @@ namespace MsgHub;
 use GuzzleHttp\Client;
 use MsgHub\Resources\ConnectionResource;
 use MsgHub\Resources\ContactResource;
+use MsgHub\Resources\GroupResource;
 use MsgHub\Resources\MediaResource;
 use MsgHub\Resources\MessageResource;
 use MsgHub\Resources\TemplateResource;
@@ -18,6 +19,7 @@ class MsgHubClient
     private MediaResource      $mediaResource;
     private ContactResource    $contactResource;
     private TemplateResource   $templateResource;
+    private GroupResource      $groupResource;
 
     /**
      * @param  Client|null  $httpClient  Cliente Guzzle pré-configurado (ex: com um MockHandler
@@ -39,6 +41,7 @@ class MsgHubClient
         $this->mediaResource      = new MediaResource($this->http);
         $this->contactResource    = new ContactResource($this->http);
         $this->templateResource   = new TemplateResource($this->http);
+        $this->groupResource      = new GroupResource($this->http);
     }
 
     // -------------------------------------------------------------------------
@@ -135,5 +138,10 @@ class MsgHubClient
     public function templates(): TemplateResource
     {
         return $this->templateResource;
+    }
+
+    public function groups(): GroupResource
+    {
+        return $this->groupResource;
     }
 }
